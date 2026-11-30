@@ -1,6 +1,6 @@
 #Requires AutoHotkey v2.0
 
-#Include ../libraries/OCR.ahk
+; Include ../libraries/OCR.ahk ; Deprecated
 #Include Constants.ahk
 
 CHANGE_DATE_OCR_OPTIONS := {
@@ -18,23 +18,25 @@ CHANGE_DATE_OCR_OPTIONS := {
     ; h: h,
 }
 
-OCRSpecificControl_Windows(window,control,options)
-{
-    try
-    {
-        
-        ControlGetPos(&x,&y,&w,&h,control,window)
+;Deprecated
+;OCRSpecificControl_Windows(window,control,options)
+;{
+;    try
+;    {
+;        
+;        ControlGetPos(&x,&y,&w,&h,control,window)
+;
+;        options := options
+;        options.x:=x
+;        options.y:=y
+;        options.w:=w
+;        options.h:=h
+;
+;        ; ocr_result:=OCR.FromBitmap(original_bmp, options)
+;        return OCR.FromWindow(window,options)
+;    }
+;}
 
-        options := options
-        options.x:=x
-        options.y:=y
-        options.w:=w
-        options.h:=h
-
-        ; ocr_result:=OCR.FromBitmap(original_bmp, options)
-        return OCR.FromWindow(window,options)
-    }
-}
 
 OCRSpecificControl_Capture2Text(window,control)
 {
