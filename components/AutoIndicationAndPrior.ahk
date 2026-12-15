@@ -33,7 +33,8 @@ AutoIndicationAndPrior()
         return
     }
     Send("{Tab}")
-    Sleep(500)
+    ;Sleep(500) ; can speed up without dictation on
+    Sleep(200)
     if Activate_And_Wait(Powerscribe,2)==0 
     {
         return
@@ -96,7 +97,8 @@ AutoIndicationAndPrior()
         }
         if(selected_history!="")
         A_Clipboard:=selected_history
-        Sleep(500)
+        ; Sleep(500)  ; can speed up without dictation on
+        Sleep(250)
         if Activate_And_Wait(Powerscribe,2)==0 
         {
             return
@@ -107,7 +109,9 @@ AutoIndicationAndPrior()
     ;No need to sleep here. PasteToActiveWindow handles its own sleep.
     ;Sleep(500)
     Send("{Tab}")
-    Sleep(750) ;This needs to be more than 500. Too frequently the tab doesn't complete.
+    ; Sleep(750) ;This needs to be more than 500. Too frequently the tab doesn't complete.
+    ; can speed up without dictation on
+    Sleep(400)
 
     if Activate_And_Wait(Powerscribe,2)==0 
     {
