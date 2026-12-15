@@ -7,19 +7,37 @@
 
 AutoIndicationAndPrior()
 {
+
+    dictation_state := DetermineDictationState()
+
     date_function_result:=GetPriorDate() ;This causes powerscribe to lose focus, so do it first thing.
 
     if Activate_And_Wait(Powerscribe,2)==0 
     {
         return
     }
-
+    if(dictation_state=dictating)
+    {
+        Send("{F4}")
+    }
     Send("^{Home}") ; To beginning of report
     Sleep(100)
+    if Activate_And_Wait(Powerscribe,2)==0 
+    {
+        return
+    }
     Send("{Down}")
     Sleep(100)
+    if Activate_And_Wait(Powerscribe,2)==0 
+    {
+        return
+    }
     Send("{Tab}")
     Sleep(500)
+    if Activate_And_Wait(Powerscribe,2)==0 
+    {
+        return
+    }
     CopyFromActiveWindow()
 
     parsed_histories:=[]
@@ -79,6 +97,10 @@ AutoIndicationAndPrior()
         if(selected_history!="")
         A_Clipboard:=selected_history
         Sleep(500)
+        if Activate_And_Wait(Powerscribe,2)==0 
+        {
+            return
+        }
         PasteToActiveWindow()
     }
 
@@ -87,6 +109,10 @@ AutoIndicationAndPrior()
     Send("{Tab}")
     Sleep(750) ;This needs to be more than 500. Too frequently the tab doesn't complete.
 
+    if Activate_And_Wait(Powerscribe,2)==0 
+    {
+        return
+    }
     if(IsSet(date_function_result) AND date_function_result!="" AND date_function_result.date_result!="" AND date_function_result.date_result.datestring!="")
     {
         if(date_function_result.modality!="")
@@ -104,7 +130,10 @@ AutoIndicationAndPrior()
     }
     
     PasteToActiveWindow()
-    
+    if(dictation_state=dictating)
+    {
+        Send("{F4}")
+    }
     Sleep(1000) ; Can sleep for a long time here, the rest is just for debugging
     if(IsSet(date_function_result) AND date_function_result!="" AND date_function_result.ocr_result!="")
     {
